@@ -60,6 +60,9 @@ while (true)
                 case "/treinos/form":        SessaoHandler.Formulario(ctx); break;
                 case "/treinos/series":      SerieHandler.Listar(ctx); break;
 
+                // Relatórios
+                case "/relatorios":          RelatorioHandler.Exibir(ctx); break;
+
                 default: NaoEncontrada(ctx); break;
             }
         }

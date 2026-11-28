@@ -385,7 +385,7 @@ public static class MeusPlanosHandler
                       <button class="btn btn-link text-body p-0 me-2 seta-expandir" type="button"
                               data-bs-toggle="collapse" data-bs-target="#treinos-plano-{id}" aria-expanded="false" title="Mostrar treinos">
                         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                          <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                          <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                       </button>
                       <strong>{WebUtility.HtmlEncode(p["NOME"]?.ToString())}</strong>{selos}

@@ -44,7 +44,7 @@ Acesse `http://localhost:8080/` no navegador.
 
 Toda conta criada pela tela de cadastro tem o perfil **COMUM**.
 
-- Se o banco foi povoado com `Scripts/povoamento.sql`, já existe o administrador `admin` (senha `senha123`).
+- Se o banco foi povoado com `Scripts/FitLog_Insert.sql`, já existe o administrador `admin` (senha `senha123`).
 - Senão, cadastre uma conta e promova-a pelo SQL Developer:
 
   ```sql
@@ -66,7 +66,7 @@ FitLog/                     ← raiz do repositório
 ├── Relatorio_FitLog.md     ← relatório do trabalho prático
 ├── Scripts/
 │   ├── FitLog_Estrutura.sql  ← tabelas, view, índices e gatilhos
-│   └── povoamento.sql        ← apaga tudo e cadastra dados de exemplo
+│   └── FitLog_Insert.sql     ← apaga tudo e cadastra dados de exemplo
 └── FitLog/                 ← projeto C#
     ├── Program.cs           ← servidor HttpListener e rotas separadas por GET e POST
     ├── Infra/

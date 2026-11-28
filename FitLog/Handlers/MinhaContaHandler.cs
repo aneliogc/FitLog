@@ -44,7 +44,6 @@ public static class MinhaContaHandler
 
         try
         {
-            // O WHERE pelo usuário logado garante que cada um só altera a própria conta
             Database.Executar("""
                 UPDATE usuario
                 SET nome = :nome, email = :email, data_nasc = :data_nasc

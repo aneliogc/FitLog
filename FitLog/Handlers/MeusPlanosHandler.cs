@@ -7,7 +7,7 @@ namespace FitLog.Handlers;
 // Meus planos: todos os planos predefinidos, os planos personalizados do usuário e as fichas avulsas dele.
 // O usuário escolhe um plano ativo; as fichas dele e as avulsas são as que aparecem ao registrar um treino.
 // A linha em usuario_plano de um predefinido é criada na primeira ativação.
-// Todas as consultas e alterações filtram pelo usuário logado (regra 15).
+// Todas as consultas e alterações filtram pelo usuário logado.
 public static class MeusPlanosHandler
 {
     // GET /meus-planos

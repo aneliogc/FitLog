@@ -16,18 +16,23 @@ Trabalho prático de **Banco de Dados I** e **Laboratório de Banco de Dados I**
 ### Pré-requisitos
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download)
-- Wallet do Oracle Autonomous Database extraída em `C:\Wallet_ECBDT`
+- Wallet do Oracle Autonomous Database extraída em `C:\Wallet_ECBDT` (veja "Conexão com o banco", abaixo)
 - Banco criado com `Scripts/FitLog_Estrutura.sql` (tabelas, view, índices e gatilhos) e, opcionalmente, povoado com `Scripts/FitLog_Insert.sql` (apaga tudo e cadastra dados de exemplo; senha de todos os usuários: `senha123`)
 
-### Senha do banco
+### Conexão com o banco
 
-A senha não fica no código. Ela é lida da variável de ambiente `FITLOG_DB_SENHA`. Defina a variável uma vez no terminal:
+O sistema se conecta ao Oracle Autonomous Database por meio de uma **wallet**: uma pasta com os arquivos de configuração e os certificados da conexão (`tnsnames.ora`, `sqlnet.ora`, `cwallet.sso` e outros).
 
-```
-setx FITLOG_DB_SENHA "sua_senha"
-```
+1. **Wallet.** Baixe a wallet do banco (no console da Oracle Cloud, em *Database connection → Download wallet*, ou com o arquivo fornecido pelo professor) e extraia o .zip em `C:\Wallet_ECBDT`. O código procura a wallet nessa pasta (`OracleConfiguration.TnsAdmin` e `WalletLocation`, em `FitLog/Infra/Database.cs`); para usar outra pasta, troque os dois caminhos ali. A conexão usa o serviço `ecbdt_high`, definido no `tnsnames.ora` da wallet. A wallet não deve ir para o repositório.
 
-Depois, feche e abra de novo o Visual Studio ou o terminal, para que ele enxergue a variável.
+2. **Usuário e senha.** Eles não ficam no código: são lidos das variáveis de ambiente `FITLOG_DB_USUARIO` e `FITLOG_DB_SENHA`. Defina as duas uma vez no terminal:
+
+   ```
+   setx FITLOG_DB_USUARIO "seu_usuario"
+   setx FITLOG_DB_SENHA "sua_senha"
+   ```
+
+   Depois, feche e abra de novo o Visual Studio ou o terminal, para que ele enxergue as variáveis. Se alguma estiver faltando, o sistema para com uma mensagem dizendo qual definir.
 
 ### Rodando
 

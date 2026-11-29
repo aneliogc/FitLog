@@ -11,11 +11,13 @@ public static class Database
         OracleConfiguration.TnsAdmin = @"C:\Wallet_ECBDT";
         OracleConfiguration.WalletLocation = @"C:\Wallet_ECBDT";
 
-        // A senha fica fora do código
+        // O usuário e a senha do banco ficam fora do código, em variáveis de ambiente
+        var usuario = Environment.GetEnvironmentVariable("FITLOG_DB_USUARIO")
+            ?? throw new InvalidOperationException("Defina a variável de ambiente FITLOG_DB_USUARIO com o usuário do banco.");
         var senha = Environment.GetEnvironmentVariable("FITLOG_DB_SENHA")
             ?? throw new InvalidOperationException("Defina a variável de ambiente FITLOG_DB_SENHA com a senha do banco.");
 
-        ConnStr = $"User Id=ECLBDIT101;Password={senha};Data Source=ecbdt_high";
+        ConnStr = $"User Id={usuario};Password={senha};Data Source=ecbdt_high";
     }
 
     public static OracleConnection Abrir()

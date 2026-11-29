@@ -23,7 +23,7 @@ Trabalho prático de **Banco de Dados I** e **Laboratório de Banco de Dados I**
 
 O sistema se conecta ao Oracle Autonomous Database por meio de uma **wallet**: uma pasta com os arquivos de configuração e os certificados da conexão (`tnsnames.ora`, `sqlnet.ora`, `cwallet.sso` e outros).
 
-1. **Wallet.** Baixe a wallet do banco (no console da Oracle Cloud, em *Database connection → Download wallet*, ou com o arquivo fornecido pelo professor) e extraia o .zip em `C:\Wallet_ECBDT`. O código procura a wallet nessa pasta (`OracleConfiguration.TnsAdmin` e `WalletLocation`, em `FitLog/Infra/Database.cs`); para usar outra pasta, troque os dois caminhos ali. A conexão usa o serviço `ecbdt_high`, definido no `tnsnames.ora` da wallet. A wallet não deve ir para o repositório.
+1. **Wallet.** Baixe a wallet do banco e extraia o .zip em `C:\Wallet_ECBDT`.
 
 2. **Usuário e senha.** Eles não ficam no código: são lidos das variáveis de ambiente `FITLOG_DB_USUARIO` e `FITLOG_DB_SENHA`. Defina as duas uma vez no terminal:
 
